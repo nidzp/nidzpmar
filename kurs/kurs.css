@@ -1,0 +1,207 @@
+/* Stranica kursa — ista svetla editorial paleta kao /sales/. */
+:root {
+  --paper: #f6f4ee;
+  --paper-2: #efece3;
+  --card: #ffffff;
+  --ink: #171511;
+  --muted: #5f5c52;
+  --soft: #8a8679;
+  --line: #d8d3c6;
+  --line-dark: #b9b3a3;
+  --accent: #0d5c44;
+  --accent-dark: #0a4a37;
+  --accent-soft: #e3efe9;
+  --gold: #b98a2f;
+  --max: 1180px;
+  --display: Georgia, "Times New Roman", "Noto Serif", serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--paper); }
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 88% -10%, rgba(185, 138, 47, .10), transparent 34rem),
+    radial-gradient(circle at -10% 10%, rgba(13, 92, 68, .08), transparent 30rem),
+    var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 Inter, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 20;
+  padding: .8rem 1.1rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 0 0 8px 0;
+  font-weight: 700;
+}
+.skip:focus { left: 0; }
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.015em; }
+h1 { font-size: clamp(2.2rem, 5.4vw, 3.5rem); line-height: 1.08; margin: .6rem 0 1rem; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); line-height: 1.12; margin: .4rem 0 .8rem; }
+h3 { font-size: 1.35rem; margin: .2rem 0 .45rem; }
+p { margin: 0 0 1rem; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  width: min(var(--max), 100%);
+  margin: auto;
+  padding: .85rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(246, 244, 238, .92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+.brand { font-weight: 900; letter-spacing: .12em; white-space: nowrap; }
+.brand span {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-right: .45rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+.brand small { color: var(--soft); font-size: .56rem; letter-spacing: .1em; }
+.topbar nav { display: flex; align-items: center; gap: 1.05rem; }
+.topbar nav a { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 600; }
+.topbar nav a:hover { color: var(--ink); }
+
+main > section {
+  width: min(var(--max), 100%);
+  margin: auto;
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+}
+section[id] { scroll-margin-top: 86px; }
+
+.eyebrow {
+  color: var(--accent);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  margin: 0 0 .4rem;
+}
+.lede { max-width: 640px; color: var(--muted); font-size: clamp(1.05rem, 1.6vw, 1.22rem); }
+
+.hero { padding-top: clamp(2.2rem, 5vw, 4.2rem); padding-bottom: clamp(1.6rem, 4vw, 2.4rem); }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .6rem;
+  max-width: 760px;
+  margin-top: 1.4rem;
+}
+.facts span {
+  padding: .9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: .84rem;
+}
+.facts strong { display: block; margin-bottom: .15rem; color: var(--ink); font-family: var(--display); font-size: 1.2rem; }
+.trust { margin: 1.1rem 0 0; color: var(--muted); font-size: .9rem; max-width: 640px; }
+
+.jobs, .how, .bounds, .price, .contact {
+  padding-top: clamp(2.4rem, 6vw, 4.2rem);
+  padding-bottom: clamp(2.4rem, 6vw, 4.2rem);
+}
+.section-intro { max-width: 720px; margin-bottom: 1.4rem; }
+.section-intro p { color: var(--muted); }
+
+.job-grid, .how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.job-grid article, .how-grid article {
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.job-grid span, .how-grid span {
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.job-grid p, .how-grid p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.bounds { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, .4); }
+.bounds ul { max-width: 760px; margin: 0; padding-left: 1.2rem; }
+.bounds li { margin: .65rem 0; color: var(--muted); }
+.bounds li::marker { color: var(--accent); }
+
+.price-card {
+  max-width: 720px;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 26px 70px rgba(35, 32, 27, .1);
+}
+.price-card p:last-child { margin: 0; color: var(--muted); }
+
+.contact-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1rem 0; }
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50px;
+  padding: .8rem 1.2rem;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 800;
+}
+.primary { background: var(--accent); color: #fff; }
+.primary:hover { background: var(--accent-dark); }
+.ghost { border: 1px solid var(--line-dark); background: transparent; color: var(--ink); }
+.ghost:hover { border-color: var(--accent); color: var(--accent); }
+.contact p, .contact .mail { color: var(--muted); }
+.mail { font-weight: 700; color: var(--ink); }
+
+footer {
+  width: min(var(--max), 100%);
+  margin: auto;
+  padding: 2rem 2.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .82rem;
+}
+footer strong, footer a { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .facts, .job-grid, .how-grid { grid-template-columns: 1fr; }
+  .topbar { align-items: flex-start; flex-wrap: wrap; }
+  .topbar nav { flex-wrap: wrap; gap: .55rem .9rem; }
+}
+@media (max-width: 640px) {
+  .topbar, main > section, footer { padding-left: 1rem; padding-right: 1rem; }
+  .topbar { padding-top: .75rem; padding-bottom: .75rem; }
+  footer { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
